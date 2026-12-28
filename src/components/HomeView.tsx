@@ -38,10 +38,10 @@ export function HomeView({
 
   return (
     <div className="view-enter">
-      {/* A. FULL-BLEED OBSIDIAN HERO SECTION — Carved-out top-left logo notch, no outer bezel or radius */}
+      {/* A. FULL-BLEED OBSIDIAN HERO SECTION — Full screen height on desktop & tablet landscape */}
       <section
         id="biography"
-        className="relative overflow-hidden border-b border-white/10 bg-[#0B0E14]"
+        className="relative overflow-hidden border-b border-white/10 bg-[#0B0E14] lg:flex lg:min-h-[100svh] lg:flex-col [@media(min-width:768px)_and_(orientation:landscape)]:flex [@media(min-width:768px)_and_(orientation:landscape)]:min-h-[100svh] [@media(min-width:768px)_and_(orientation:landscape)]:flex-col"
       >
         {/* Carved-Out Top-Left Corner Logo Notch */}
         <SculptedCornerNotch onClick={() => onNavigate('biography')} />
@@ -84,9 +84,6 @@ export function HomeView({
             <p className="font-editorial text-base font-medium text-[#F8F9FA]">
               {SITE_CONTENT.hero.portraitCaption}
             </p>
-            <p className="mt-0.5 text-xs tracking-wide text-[#9CA3AF]">
-              {SITE_CONTENT.hero.portraitRole}
-            </p>
           </div>
         </div>
 
@@ -128,9 +125,9 @@ export function HomeView({
         </div>
 
         {/* Hero Foreground Copy Column */}
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="flex flex-col justify-center pb-12 pt-4 lg:col-span-7 lg:min-h-[520px] lg:pb-16 lg:pr-6 lg:pt-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:flex lg:flex-1 lg:items-center lg:px-10 [@media(min-width:768px)_and_(orientation:landscape)]:flex [@media(min-width:768px)_and_(orientation:landscape)]:flex-1 [@media(min-width:768px)_and_(orientation:landscape)]:items-center">
+          <div className="grid w-full grid-cols-1 lg:grid-cols-12">
+            <div className="flex flex-col justify-center pb-12 pt-4 lg:col-span-7 lg:py-12 lg:pr-6">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] font-semibold tracking-[0.22em] text-[#C8A45D] uppercase sm:text-[11px]">
                 {SITE_CONTENT.hero.eyebrowSegments.map((segment, index) => (
                   <span
@@ -147,11 +144,11 @@ export function HomeView({
                 ))}
               </div>
 
-              <h1 className="mt-4 font-editorial text-[clamp(2.2rem,3.9vw,3.55rem)] font-medium leading-[1.08] tracking-tight text-[#F8F9FA]">
+              <h1 className="mt-6 font-editorial text-[clamp(2.2rem,3.9vw,3.55rem)] font-medium leading-[1.13] tracking-tight text-[#F8F9FA]">
                 {SITE_CONTENT.hero.headline}
               </h1>
 
-              <p className="mt-5 max-w-xl text-[15px] leading-[1.72] text-[#9CA3AF] sm:text-base">
+              <p className="mt-7 max-w-xl text-[15px] leading-[1.82] text-[#9CA3AF] sm:text-base">
                 Ifeanyi Enyia is an offshore operations leader with over 20
                 years across{' '}
                 <span className="text-[#F8F9FA]">
@@ -167,7 +164,7 @@ export function HomeView({
               </p>
 
               {/* Hero CTAs */}
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-10 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onOpenInquiry('Book Consultation')}
@@ -213,7 +210,7 @@ export function HomeView({
                 key={item.number}
                 type="button"
                 onClick={() => handleHighlightAction(item.actionTarget)}
-                className="group flex flex-col justify-between border border-white/10 bg-[#161C2B]/70 p-7 text-left transition-colors duration-150 hover:border-[#C8A45D]/50 hover:bg-[#161C2B] cursor-pointer"
+                className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#161C2B]/70 p-7 text-left transition-colors duration-150 hover:border-[#C8A45D]/50 hover:bg-[#161C2B] cursor-pointer"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
@@ -299,7 +296,7 @@ export function HomeView({
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="flex h-full flex-col justify-between border border-white/10 bg-[#0B0E14]">
+              <figure className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0B0E14]">
                 <div className="relative min-h-[340px] flex-1 overflow-hidden">
                   {!archImageError ? (
                     <img

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { InquiryType, SITE_CONTENT } from '../data/content';
 
 export type NavSection = 'biography' | 'books' | 'speaking';
@@ -51,6 +51,52 @@ export function SculptedCornerNotch({ onClick }: { onClick: () => void }) {
         </span>
       </button>
     </div>
+  );
+}
+
+/**
+ * Refined editorial staggered hamburger button that morphs cleanly into a close cross.
+ */
+function StylishMenuButton({
+  isOpen,
+  onClick,
+}: {
+  isOpen: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+      aria-expanded={isOpen}
+      className="group relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#111622]/90 transition-colors duration-150 hover:border-[#C8A45D]/70 hover:bg-[#161C2B] lg:hidden cursor-pointer"
+    >
+      <span className="relative flex h-4 w-5 flex-col items-end justify-between">
+        <span
+          aria-hidden="true"
+          className={`h-[1.5px] rounded-full bg-[#F8F9FA] transition-transform duration-200 ease-out origin-center ${
+            isOpen
+              ? 'w-5 translate-y-[7px] rotate-45 bg-[#C8A45D]'
+              : 'w-5 group-hover:bg-[#C8A45D]'
+          }`}
+        />
+        <span
+          aria-hidden="true"
+          className={`h-[1.5px] rounded-full bg-[#C8A45D] transition-all duration-150 ease-out ${
+            isOpen ? 'w-0 opacity-0' : 'w-3.5 opacity-100 group-hover:w-5'
+          }`}
+        />
+        <span
+          aria-hidden="true"
+          className={`h-[1.5px] rounded-full bg-[#F8F9FA] transition-transform duration-200 ease-out origin-center ${
+            isOpen
+              ? 'w-5 -translate-y-[7.5px] -rotate-45 bg-[#C8A45D]'
+              : 'w-4 group-hover:w-5 group-hover:bg-[#C8A45D]'
+          }`}
+        />
+      </span>
+    </button>
   );
 }
 
@@ -139,23 +185,21 @@ export function Navbar({
   );
 
   const mobileDrawer = mobileOpen && (
-    <div className="relative z-30 border-t border-white/10 bg-[#111622] px-6 py-6 lg:hidden">
+    <div className="relative z-30 mx-4 mb-4 mt-2 rounded-xl border border-white/10 bg-[#111622]/96 px-6 py-6 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)] backdrop-blur-md lg:hidden">
       <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
         <button
           type="button"
           onClick={() => handleNavClick('biography')}
-          className={`flex min-h-[44px] items-center justify-between border-b border-white/5 py-3 text-left text-base font-medium transition-colors cursor-pointer ${
+          className={`flex min-h-[46px] items-center justify-between border-b border-white/8 py-3 text-left text-sm font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer ${
             activeSection === 'biography'
               ? 'text-[#C8A45D]'
               : 'text-[#F8F9FA] hover:text-[#C8A45D]'
           }`}
         >
           <span>Biography</span>
-          {activeSection === 'biography' && (
-            <span className="text-xs tracking-wider text-[#C8A45D]">
-              Active
-            </span>
-          )}
+          <span className="text-[10px] tracking-widest text-[#C8A45D]/70 tabular-nums">
+            01
+          </span>
         </button>
 
         <a
@@ -163,7 +207,7 @@ export function Navbar({
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => setMobileOpen(false)}
-          className="flex min-h-[44px] items-center justify-between border-b border-white/5 py-3 text-left text-base font-medium text-[#F8F9FA] transition-colors hover:text-[#C8A45D]"
+          className="flex min-h-[46px] items-center justify-between border-b border-white/8 py-3 text-left text-sm font-medium tracking-[0.12em] text-[#F8F9FA] uppercase transition-colors hover:text-[#C8A45D]"
         >
           <span>Organization</span>
           <ArrowUpRight className="h-4 w-4 text-[#C8A45D]" aria-hidden="true" />
@@ -172,39 +216,35 @@ export function Navbar({
         <button
           type="button"
           onClick={() => handleNavClick('books')}
-          className={`flex min-h-[44px] items-center justify-between border-b border-white/5 py-3 text-left text-base font-medium transition-colors cursor-pointer ${
+          className={`flex min-h-[46px] items-center justify-between border-b border-white/8 py-3 text-left text-sm font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer ${
             activeSection === 'books'
               ? 'text-[#C8A45D]'
               : 'text-[#F8F9FA] hover:text-[#C8A45D]'
           }`}
         >
           <span>Books</span>
-          {activeSection === 'books' && (
-            <span className="text-xs tracking-wider text-[#C8A45D]">
-              Active
-            </span>
-          )}
+          <span className="text-[10px] tracking-widest text-[#C8A45D]/70 tabular-nums">
+            02
+          </span>
         </button>
 
         <button
           type="button"
           onClick={() => handleNavClick('speaking')}
-          className={`flex min-h-[44px] items-center justify-between border-b border-white/5 py-3 text-left text-base font-medium transition-colors cursor-pointer ${
+          className={`flex min-h-[46px] items-center justify-between py-3 text-left text-sm font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer ${
             activeSection === 'speaking'
               ? 'text-[#C8A45D]'
               : 'text-[#F8F9FA] hover:text-[#C8A45D]'
           }`}
         >
           <span>Speaking &amp; Media</span>
-          {activeSection === 'speaking' && (
-            <span className="text-xs tracking-wider text-[#C8A45D]">
-              Active
-            </span>
-          )}
+          <span className="text-[10px] tracking-widest text-[#C8A45D]/70 tabular-nums">
+            03
+          </span>
         </button>
       </nav>
 
-      <div className="mt-6">
+      <div className="mt-5 border-t border-white/10 pt-5">
         <button
           type="button"
           onClick={() => {
@@ -219,7 +259,7 @@ export function Navbar({
     </div>
   );
 
-  // Compact sticky floating bar after scrolling down on Home
+  // Compact sticky floating bar when scrolled down on Home — Logo medallion ONLY (no written-out name)
   if (variant === 'sticky') {
     return (
       <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#0B0E14]/94 backdrop-blur-md">
@@ -228,13 +268,12 @@ export function Navbar({
             <button
               type="button"
               onClick={() => handleNavClick('biography')}
-              className="group inline-flex items-center gap-3 whitespace-nowrap shrink-0 cursor-pointer"
+              aria-label={`${SITE_CONTENT.brandName} — Return to Biography`}
+              title={SITE_CONTENT.brandName}
+              className="group inline-flex items-center justify-center shrink-0 cursor-pointer"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A45D]/50 bg-[#0B0E14] font-editorial text-xs font-semibold tracking-[0.12em] text-[#C8A45D] transition-colors group-hover:border-[#D4AF37]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C8A45D]/55 bg-[#0B0E14] font-editorial text-xs font-semibold tracking-[0.14em] text-[#C8A45D] transition-colors duration-150 group-hover:border-[#D4AF37] group-hover:text-[#D4AF37]">
                 {SITE_CONTENT.brandMonogram}
-              </span>
-              <span className="font-editorial text-sm font-medium tracking-[0.16em] text-[#F8F9FA] transition-colors group-hover:text-[#C8A45D]">
-                {SITE_CONTENT.brandName}
               </span>
             </button>
           </div>
@@ -250,21 +289,10 @@ export function Navbar({
               BOOK CONSULTATION
             </button>
 
-            <button
-              type="button"
+            <StylishMenuButton
+              isOpen={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={
-                mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-              }
-              aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-[#F8F9FA] transition-colors hover:border-[#C8A45D] hover:text-[#C8A45D] lg:hidden cursor-pointer"
-            >
-              {mobileOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
-            </button>
+            />
           </div>
         </div>
         {mobileDrawer}
@@ -275,7 +303,7 @@ export function Navbar({
   // Full-bleed header (embedded in Hero OR sticky top bar on Library/Book Detail) with carved-out top-left IE corner notch
   const wrapperClass =
     variant === 'framed'
-      ? 'sticky top-0 z-40 border-b border-white/10 bg-[#0B0E14]/94 backdrop-blur-md'
+      ? 'sticky top-0 z-40 bg-[#0B0E14]/94 backdrop-blur-md'
       : 'relative z-20';
 
   return (
@@ -285,17 +313,13 @@ export function Navbar({
       )}
 
       <div className="grid h-[76px] w-full grid-cols-2 items-center gap-6 pl-[104px] pr-6 sm:h-[84px] sm:pl-[120px] sm:pr-8 lg:grid-cols-[1fr_auto_1fr] lg:px-10">
-        {/* Zone 1 (Left): Subtle mobile/tablet wordmark beside notch; balances grid on desktop */}
-        <div className="flex items-center justify-start lg:pl-[92px]">
-          <span className="font-editorial text-sm font-medium tracking-[0.18em] text-[#F8F9FA] lg:hidden whitespace-nowrap">
-            {SITE_CONTENT.brandName}
-          </span>
-        </div>
+        {/* Zone 1 (Left): Balances grid on desktop beside top-left notch */}
+        <div className="flex items-center justify-start lg:pl-[92px]" />
 
         {/* Zone 2 (Center): Centered Navigation Links */}
         {navLinks}
 
-        {/* Zone 3 (Right): Uppercase BOOK CONSULTATION CTA + Mobile Toggle */}
+        {/* Zone 3 (Right): Uppercase BOOK CONSULTATION CTA + Stylish Mobile Menu Button */}
         <div className="flex items-center justify-end gap-3 shrink-0">
           <button
             type="button"
@@ -305,21 +329,10 @@ export function Navbar({
             BOOK CONSULTATION
           </button>
 
-          <button
-            type="button"
+          <StylishMenuButton
+            isOpen={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={
-              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
-            }
-            aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-white/15 bg-[#0B0E14]/70 text-[#F8F9FA] transition-colors hover:border-[#C8A45D] hover:text-[#C8A45D] lg:hidden cursor-pointer"
-          >
-            {mobileOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
+          />
         </div>
       </div>
 

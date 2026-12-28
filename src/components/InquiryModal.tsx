@@ -128,7 +128,7 @@ export function InquiryModal({
       />
 
       {/* Modal Container */}
-      <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto border border-white/12 bg-[#111622] shadow-[0_35px_90px_-20px_rgba(0,0,0,0.9)]">
+      <div className="relative z-10 max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-xl border border-white/12 bg-[#111622] shadow-[0_35px_90px_-20px_rgba(0,0,0,0.9)]">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
           <div>
@@ -147,7 +147,7 @@ export function InquiryModal({
             type="button"
             onClick={onClose}
             aria-label="Close inquiry modal"
-            className="inline-flex h-10 w-10 items-center justify-center border border-white/12 text-[#9CA3AF] transition-colors hover:border-[#C8A45D] hover:text-[#F8F9FA] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-[#9CA3AF] transition-colors hover:border-[#C8A45D] hover:text-[#F8F9FA] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -157,8 +157,8 @@ export function InquiryModal({
         <div className="px-6 py-6 sm:px-8 sm:py-7">
           {submitted ? (
             <div className="space-y-6">
-              <div className="flex items-start gap-4 border border-[#C8A45D]/35 bg-[#C8A45D]/8 p-5">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-[#C8A45D] text-[#0B0E14]">
+              <div className="flex items-start gap-4 rounded-lg border border-[#C8A45D]/35 bg-[#C8A45D]/8 p-5">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#C8A45D] text-[#0B0E14]">
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -203,14 +203,14 @@ export function InquiryModal({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[42px] border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
+                  className="min-h-[42px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
                 >
                   Submit Another Inquiry
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[42px] bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
+                  className="min-h-[42px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
                 >
                   Done
                 </button>
@@ -241,7 +241,7 @@ export function InquiryModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="mt-2 w-full border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
                   />
                 </div>
 
@@ -259,7 +259,7 @@ export function InquiryModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@organization.com"
-                    className="mt-2 w-full border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
                   />
                 </div>
               </div>
@@ -278,7 +278,7 @@ export function InquiryModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 / +44 / +234 ..."
-                    className="mt-2 w-full border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
                   />
                 </div>
 
@@ -295,7 +295,7 @@ export function InquiryModal({
                     onChange={(e) =>
                       setInquiryType(e.target.value as InquiryType)
                     }
-                    className="mt-2 w-full border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] focus:border-[#C8A45D] focus:outline-none"
+                    className="mt-2 w-full rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm text-[#F8F9FA] focus:border-[#C8A45D] focus:outline-none"
                   >
                     {INQUIRY_TYPES.map((typeOption) => (
                       <option key={typeOption} value={typeOption}>
@@ -319,14 +319,14 @@ export function InquiryModal({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details of your pre-order, event date, media request, or executive correspondence..."
-                  className="mt-2 w-full resize-none border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm leading-relaxed text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
+                  className="mt-2 w-full resize-none rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm leading-relaxed text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
                 />
               </div>
 
               {errorMessage && (
                 <p
                   role="alert"
-                  className="border border-red-400/40 bg-red-950/40 px-3.5 py-2.5 text-xs text-red-200"
+                  className="rounded-md border border-red-400/40 bg-red-950/40 px-3.5 py-2.5 text-xs text-red-200"
                 >
                   {errorMessage}
                 </p>
@@ -336,13 +336,13 @@ export function InquiryModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
+                  className="min-h-[44px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="min-h-[44px] bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
+                  className="min-h-[44px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
                 >
                   Send Inquiry
                 </button>

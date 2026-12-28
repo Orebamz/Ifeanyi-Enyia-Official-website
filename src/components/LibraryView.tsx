@@ -11,12 +11,12 @@ export function LibraryView({ onOpenBook, onOpenInquiry }: LibraryViewProps) {
   return (
     <div className="view-enter bg-[#0B0E14]">
       {/* Editorial Header */}
-      <section className="border-b border-white/10 bg-[#0B0E14]">
-        <div className="mx-auto max-w-7xl px-6 pb-14 pt-16 lg:px-10 lg:pb-16 lg:pt-20">
+      <section className="bg-[#0B0E14]">
+        <div className="mx-auto max-w-7xl px-6 pb-4 pt-6 lg:px-10 lg:pb-6 lg:pt-10">
           <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C8A45D] uppercase sm:text-[11px]">
             {SITE_CONTENT.library.kicker}
           </p>
-          <div className="mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mt-2.5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h1 className="font-editorial text-4xl font-medium tracking-tight text-[#F8F9FA] sm:text-5xl">
               {SITE_CONTENT.library.heading}
             </h1>
@@ -28,7 +28,7 @@ export function LibraryView({ onOpenBook, onOpenInquiry }: LibraryViewProps) {
       </section>
 
       {/* Compact 3-Column Book Grid */}
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+      <section className="mx-auto max-w-7xl px-6 pb-16 pt-6 lg:px-10 lg:pb-20 lg:pt-8">
         <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {SITE_CONTENT.books.map((book) => (
             <article
