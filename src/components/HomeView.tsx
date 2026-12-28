@@ -96,7 +96,7 @@ export function HomeView({
         />
 
         {/* Mobile / Tablet Blended Portrait Container — First on Top in Responsive Mode */}
-        <div className="relative h-[340px] w-full overflow-hidden sm:h-[420px] lg:hidden">
+        <div className="relative h-[380px] w-full overflow-hidden sm:h-[460px] lg:hidden">
           {!portraitError ? (
             <img
               src={SITE_CONTENT.hero.portraitImage}
@@ -168,7 +168,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onOpenInquiry('Book Consultation')}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-md bg-[#C8A45D] px-6 py-3 text-sm font-semibold tracking-wide text-[#0B0E14] transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2.5 rounded-md bg-[#C8A45D] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{SITE_CONTENT.hero.primaryCta}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -177,7 +177,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={onOpenLibrary}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-white/20 bg-transparent px-6 py-3 text-sm font-medium tracking-wide text-[#F8F9FA] transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-white/20 bg-transparent px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F8F9FA] uppercase transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{SITE_CONTENT.hero.secondaryCta}</span>
                 </button>
@@ -227,7 +227,7 @@ export function HomeView({
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-semibold tracking-wider text-[#F8F9FA] transition-colors group-hover:text-[#C8A45D]">
+                <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-4 text-xs font-semibold tracking-[0.14em] text-[#F8F9FA] uppercase transition-colors group-hover:text-[#C8A45D]">
                   <span>{item.actionLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
@@ -244,7 +244,7 @@ export function HomeView({
       >
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
           <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="flex flex-col justify-between lg:col-span-6">
+            <div className="order-2 flex flex-col justify-between lg:order-1 lg:col-span-6">
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C8A45D] uppercase sm:text-[11px]">
                   {SITE_CONTENT.bluetide.kicker}
@@ -278,7 +278,7 @@ export function HomeView({
                   href={SITE_CONTENT.organizationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#C8A45D] px-5 py-3 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#C8A45D] px-5 py-3 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap"
                 >
                   <span>Visit Bluetide Group</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -287,7 +287,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onOpenInquiry('Corporate / Bluetide Inquiry')}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-xs font-semibold tracking-wider text-[#F8F9FA] transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap cursor-pointer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/20 px-5 py-3 text-xs font-semibold tracking-[0.14em] text-[#F8F9FA] uppercase transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap cursor-pointer"
                 >
                   <span>{SITE_CONTENT.bluetide.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -295,7 +295,7 @@ export function HomeView({
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="order-1 lg:order-2 lg:col-span-6">
               <figure className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#0B0E14]">
                 <div className="relative min-h-[340px] flex-1 overflow-hidden">
                   {!archImageError ? (
@@ -319,8 +319,7 @@ export function HomeView({
                     </div>
                   )}
                 </div>
-                <figcaption className="flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 text-xs text-[#9CA3AF]">
-                  <span>{SITE_CONTENT.bluetide.imageCaption}</span>
+                <figcaption className="flex items-center justify-end gap-4 border-t border-white/10 px-6 py-4 text-xs text-[#9CA3AF]">
                   <a
                     href={SITE_CONTENT.organizationUrl}
                     target="_blank"
@@ -358,7 +357,16 @@ export function HomeView({
                 {featuredBook.subtitle}
               </p>
 
-              <p className="mt-6 max-w-2xl text-base leading-[1.8] text-[#9CA3AF]">
+              <div className="mt-4 flex items-baseline gap-3">
+                <span className="font-editorial text-2xl font-medium text-[#C8A45D] tabular-nums">
+                  {featuredBook.price}
+                </span>
+                <span className="text-xs tracking-wider text-[#9CA3AF] uppercase">
+                  Paperback &amp; eBook
+                </span>
+              </div>
+
+              <p className="mt-5 max-w-2xl text-base leading-[1.8] text-[#9CA3AF]">
                 {SITE_CONTENT.literarySpotlight.body}
               </p>
 
@@ -370,23 +378,10 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onOpenBook(featuredBook.slug)}
-                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-md bg-[#C8A45D] px-6 py-3 text-sm font-semibold tracking-wide text-[#0B0E14] transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-md bg-[#C8A45D] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap cursor-pointer"
                 >
                   <span>View Book Details</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenInquiry(
-                      'Book Pre-Order',
-                      `${featuredBook.title} (Launching ${featuredBook.releaseDate})`
-                    )
-                  }
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-md border border-white/20 px-6 py-3 text-sm font-medium text-[#F8F9FA] transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap cursor-pointer"
-                >
-                  <span>Pre-Order / Notify Me</span>
                 </button>
               </div>
             </div>

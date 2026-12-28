@@ -23,10 +23,10 @@ export function BookDetailView({
 }: BookDetailViewProps) {
   const [selectedFormatId, setSelectedFormatId] = useState<
     BookFormatOption['id']
-  >(book.formats[0]?.id ?? 'hardcover');
+  >(book.formats[0]?.id ?? 'paperback');
 
   useEffect(() => {
-    setSelectedFormatId(book.formats[0]?.id ?? 'hardcover');
+    setSelectedFormatId(book.formats[0]?.id ?? 'paperback');
   }, [book.slug, book.formats]);
 
   const activeFormat =
@@ -40,24 +40,9 @@ export function BookDetailView({
       <section className="border-b border-white/10 bg-[#0B0E14]">
         <div className="mx-auto max-w-7xl px-6 pb-16 pt-8 lg:px-10 lg:pb-20 lg:pt-10">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left Column: High-Impact Book Cover Presentation Card */}
-            <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#111622] px-6 pb-10 pt-14 sm:px-10 sm:pb-12 sm:pt-16">
-                {/* Clean Architectural Release Flag */}
-                <div className="absolute top-0 left-0 right-0 flex items-center justify-center border-b border-white/10 bg-[#161C2B]/80 px-6 py-3">
-                  <span
-                    className={`text-[10px] font-semibold tracking-[0.22em] uppercase sm:text-[11px] ${
-                      book.isLatest ? 'text-[#C8A45D]' : 'text-[#9CA3AF]'
-                    }`}
-                  >
-                    {book.editionLabel}
-                  </span>
-                </div>
-
-                <div className="mt-4">
-                  <BookCover book={book} size="detail" />
-                </div>
-              </div>
+            {/* Left Column: Standalone Book Cover */}
+            <div className="flex flex-col items-center lg:col-span-5">
+              <BookCover book={book} size="detail" />
             </div>
 
             {/* Right Column: Editorial Metadata, Synopsis, Format Specs, and CTAs */}
@@ -74,7 +59,7 @@ export function BookDetailView({
                 <button
                   type="button"
                   onClick={onBackToLibrary}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold tracking-wider text-[#9CA3AF] transition-colors duration-150 hover:text-[#C8A45D] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold tracking-[0.14em] text-[#9CA3AF] uppercase transition-colors duration-150 hover:text-[#C8A45D] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Back to Library</span>
@@ -89,9 +74,20 @@ export function BookDetailView({
                 {book.subtitle}
               </p>
 
-              <p className="mt-4 text-sm font-medium text-[#9CA3AF]">
-                By <span className="text-[#F8F9FA]">{book.author}</span>
-              </p>
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                <p className="font-editorial text-2xl font-medium text-[#C8A45D] tabular-nums sm:text-3xl">
+                  {activeFormat.price}
+                </p>
+                <span className="text-xs tracking-wider text-[#9CA3AF] uppercase">
+                  {activeFormat.label} Edition
+                </span>
+                <span aria-hidden="true" className="text-white/20">
+                  ·
+                </span>
+                <p className="text-sm font-medium text-[#9CA3AF]">
+                  By <span className="text-[#F8F9FA]">{book.author}</span>
+                </p>
+              </div>
 
               {/* Editorial Synopsis */}
               <div className="mt-8 max-w-2xl space-y-4 border-t border-white/10 pt-7 text-[15px] leading-[1.8] text-[#9CA3AF]">
@@ -126,7 +122,7 @@ export function BookDetailView({
                           role="tab"
                           aria-selected={isSelected}
                           onClick={() => setSelectedFormatId(format.id)}
-                          className={`min-h-[36px] rounded-md px-4 py-1.5 text-xs font-semibold tracking-wide transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                          className={`min-h-[36px] rounded-md px-4 py-1.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                             isSelected
                               ? 'bg-[#C8A45D] text-[#0B0E14]'
                               : 'text-[#9CA3AF] hover:text-[#F8F9FA]'
@@ -172,44 +168,41 @@ export function BookDetailView({
                       {book.releaseDate}
                     </dd>
                   </div>
-                  <div className="sm:col-span-2 border-t border-white/10 pt-3">
-                    <dt className="text-[11px] font-medium tracking-wider text-[#9CA3AF] uppercase">
-                      Edition Status
-                    </dt>
-                    <dd className="mt-1 text-sm text-[#F8F9FA]">
-                      {activeFormat.availability}
-                    </dd>
+                  <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-3">
+                    <div>
+                      <dt className="text-[11px] font-medium tracking-wider text-[#9CA3AF] uppercase">
+                        Edition Status
+                      </dt>
+                      <dd className="mt-1 text-sm text-[#F8F9FA]">
+                        {activeFormat.availability}
+                      </dd>
+                    </div>
+                    <div className="sm:text-right">
+                      <dt className="text-[11px] font-medium tracking-wider text-[#9CA3AF] uppercase">
+                        Price
+                      </dt>
+                      <dd className="mt-1 font-editorial text-lg font-medium text-[#C8A45D] tabular-nums">
+                        {activeFormat.price}
+                      </dd>
+                    </div>
                   </div>
                 </dl>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Button */}
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() =>
                     onOpenInquiry(
-                      'Book Pre-Order',
-                      `${book.title} — ${activeFormat.label} Edition (${book.releaseDate})`
+                      'Book Order',
+                      `${book.title} — ${activeFormat.label} Edition (${activeFormat.price}, ${book.releaseDate})`
                     )
                   }
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#C8A45D] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#0B0E14] transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-[#C8A45D] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors duration-150 hover:bg-[#D4AF37] whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>{book.primaryCtaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenInquiry(
-                      'Speaking & Media',
-                      `Press / Review Copy Request — ${book.title} (${activeFormat.label})`
-                    )
-                  }
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-white/20 px-6 py-3.5 text-sm font-medium text-[#F8F9FA] transition-colors duration-150 hover:border-[#C8A45D] hover:text-[#C8A45D] whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>{book.secondaryCtaLabel}</span>
                 </button>
               </div>
             </div>
@@ -326,8 +319,12 @@ export function BookDetailView({
                     {companionBook.shortBlurb}
                   </p>
 
-                  <div className="mt-6">
-                    <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-wider text-[#F8F9FA] transition-colors duration-150 group-hover:border-[#C8A45D] group-hover:text-[#C8A45D]">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <span className="font-editorial text-xl font-medium text-[#C8A45D] tabular-nums">
+                      {companionBook.price}
+                    </span>
+
+                    <span className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-white/20 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#F8F9FA] uppercase transition-colors duration-150 group-hover:border-[#C8A45D] group-hover:text-[#C8A45D]">
                       <span>Explore Edition</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>

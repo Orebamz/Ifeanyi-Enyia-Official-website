@@ -11,7 +11,7 @@ interface InquiryModalProps {
 
 const INQUIRY_TYPES: InquiryType[] = [
   'Book Consultation',
-  'Book Pre-Order',
+  'Book Order',
   'Speaking & Media',
   'Corporate / Bluetide Inquiry',
 ];
@@ -203,14 +203,14 @@ export function InquiryModal({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[42px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
+                  className="min-h-[42px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#9CA3AF] uppercase transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
                 >
                   Submit Another Inquiry
                 </button>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[42px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
+                  className="min-h-[42px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors hover:bg-[#D4AF37] cursor-pointer"
                 >
                   Done
                 </button>
@@ -318,7 +318,7 @@ export function InquiryModal({
                   rows={4}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share details of your pre-order, event date, media request, or executive correspondence..."
+                  placeholder="Share details of your book order, event date, media request, or executive correspondence..."
                   className="mt-2 w-full resize-none rounded-md border border-white/15 bg-[#0B0E14] px-3.5 py-2.5 text-sm leading-relaxed text-[#F8F9FA] placeholder:text-[#9CA3AF]/50 focus:border-[#C8A45D] focus:outline-none"
                 />
               </div>
@@ -336,13 +336,13 @@ export function InquiryModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[44px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-medium text-[#9CA3AF] transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
+                  className="min-h-[44px] rounded-md border border-white/15 px-5 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#9CA3AF] uppercase transition-colors hover:border-white/35 hover:text-[#F8F9FA] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="min-h-[44px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-wider text-[#0B0E14] transition-colors hover:bg-[#D4AF37] cursor-pointer"
+                  className="min-h-[44px] rounded-md bg-[#C8A45D] px-6 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#0B0E14] uppercase transition-colors hover:bg-[#D4AF37] cursor-pointer"
                 >
                   Send Inquiry
                 </button>

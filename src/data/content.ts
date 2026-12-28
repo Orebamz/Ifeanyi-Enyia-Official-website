@@ -1,12 +1,13 @@
 export type InquiryType =
   | 'Book Consultation'
-  | 'Book Pre-Order'
+  | 'Book Order'
   | 'Speaking & Media'
   | 'Corporate / Bluetide Inquiry';
 
 export interface BookFormatOption {
-  id: 'hardcover' | 'paperback' | 'ebook';
+  id: 'paperback' | 'ebook';
   label: string;
+  price: string;
   trimSize: string;
   binding: string;
   availability: string;
@@ -26,6 +27,7 @@ export interface BookEntry {
   title: string;
   subtitle: string;
   author: string;
+  price: string;
   releaseDate: string;
   shortReleaseDate: string;
   publisher: string;
@@ -44,7 +46,6 @@ export interface BookEntry {
   formats: BookFormatOption[];
   insideTheBook: BookTheme[];
   primaryCtaLabel: string;
-  secondaryCtaLabel: string;
 }
 
 export interface HighlightItem {
@@ -204,14 +205,14 @@ export const SITE_CONTENT = {
     kicker: 'Executive Desk',
     heading: 'Direct Inquiries',
     intro:
-      'For book pre-orders, press and review copies, keynote invitations, or Bluetide Group corporate correspondence, reach the executive office directly.',
+      'For book orders, keynote invitations, or Bluetide Group corporate correspondence, reach the executive office directly.',
     channels: [
       {
-        label: 'Book Pre-Orders & Bulk Editions',
+        label: 'Book Orders & Bulk Editions',
         description:
-          'Reserve individual copies, reading-group editions, or institutional orders ahead of January 7, 2027.',
-        inquiryType: 'Book Pre-Order' as InquiryType,
-        buttonLabel: 'Reserve / Pre-Order',
+          'Order individual copies, reading-group editions, or institutional orders.',
+        inquiryType: 'Book Order' as InquiryType,
+        buttonLabel: 'Order',
       },
       {
         label: 'Speaking, Press & Media',
@@ -252,6 +253,7 @@ export const SITE_CONTENT = {
       title: 'Can You Live With Their Normal?',
       subtitle: 'What to Ask, Watch, and Understand Before You Say "I DO"',
       author: 'Ifeanyi Enyia',
+      price: '₦20,000',
       releaseDate: 'January 7, 2027',
       shortReleaseDate: 'Jan 7, 2027',
       publisher: 'Bluetide',
@@ -271,27 +273,21 @@ export const SITE_CONTENT = {
       coverTone: 'obsidian',
       formats: [
         {
-          id: 'hardcover',
-          label: 'Hardcover',
-          trimSize: '6 × 9 in (152 × 229 mm)',
-          binding: 'Casebound Linen · Gold Foil Stamp',
-          availability: 'Pre-Order Open · Ships Jan 7, 2027',
-          editionNote: 'First Collector Edition · Bluetide Press',
-        },
-        {
           id: 'paperback',
           label: 'Paperback',
+          price: '₦20,000',
           trimSize: '5.5 × 8.5 in (140 × 216 mm)',
           binding: 'Trade Softcover · Matte Archival Stock',
-          availability: 'Pre-Order Open · Releases Jan 7, 2027',
+          availability: 'Available to Order · Releases Jan 7, 2027',
           editionNote: 'Standard Trade Edition · Bluetide Press',
         },
         {
           id: 'ebook',
           label: 'eBook',
+          price: '₦20,000',
           trimSize: 'Reflowable Digital Edition',
           binding: 'EPUB / Kindle Compatible',
-          availability: 'Instant Release · January 7, 2027',
+          availability: 'Available to Order · Releases Jan 7, 2027',
           editionNote: 'Global Digital Distribution · Bluetide Press',
         },
       ],
@@ -315,8 +311,7 @@ export const SITE_CONTENT = {
             'Distinguishing healthy growth from wishful renovation: recognizing which habits are negotiable preferences and which form the structural bedrock of a peaceful home.',
         },
       ],
-      primaryCtaLabel: 'Pre-Order / Notify Me',
-      secondaryCtaLabel: 'Request Press / Review Copy',
+      primaryCtaLabel: 'Order',
     },
     {
       slug: 'the-band',
@@ -325,6 +320,7 @@ export const SITE_CONTENT = {
       title: 'The Band',
       subtitle: 'Reflections on Covenant, Character, and the Ties That Hold',
       author: 'Ifeanyi Enyia',
+      price: '₦20,000',
       releaseDate: 'Published Edition',
       shortReleaseDate: 'Published',
       publisher: 'Bluetide',
@@ -343,24 +339,18 @@ export const SITE_CONTENT = {
       coverTone: 'slate',
       formats: [
         {
-          id: 'hardcover',
-          label: 'Hardcover',
-          trimSize: '6 × 9 in (152 × 229 mm)',
-          binding: 'Archival Hardcover Edition',
-          availability: 'Available via Inquiry & Select Retailers',
-          editionNote: 'Library Edition · Bluetide Press',
-        },
-        {
           id: 'paperback',
           label: 'Paperback',
+          price: '₦20,000',
           trimSize: '5.5 × 8.5 in (140 × 216 mm)',
           binding: 'Trade Softcover Edition',
-          availability: 'Available via Inquiry & Select Retailers',
+          availability: 'Available to Order',
           editionNote: 'Standard Trade Edition · Bluetide Press',
         },
         {
           id: 'ebook',
           label: 'eBook',
+          price: '₦20,000',
           trimSize: 'Reflowable Digital Edition',
           binding: 'EPUB / Digital Reader Compatible',
           availability: 'Digital Edition Available',
@@ -387,8 +377,7 @@ export const SITE_CONTENT = {
             'Moving beyond fleeting emotion toward deliberate stewardship, loyalty, and shared long-horizon purpose.',
         },
       ],
-      primaryCtaLabel: 'Inquire About This Edition',
-      secondaryCtaLabel: 'Request Press / Review Copy',
+      primaryCtaLabel: 'Order',
     },
   ] as BookEntry[],
 };

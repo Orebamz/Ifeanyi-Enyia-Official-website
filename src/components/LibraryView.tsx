@@ -90,11 +90,11 @@ export function LibraryView({ onOpenBook, onOpenInquiry }: LibraryViewProps) {
 
               {/* Action Bar */}
               <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="text-[11px] tracking-wide text-[#9CA3AF]">
-                  By {book.author}
+                <span className="font-editorial text-lg font-medium text-[#F8F9FA] tabular-nums">
+                  {book.price}
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#C8A45D] transition-colors group-hover:text-[#D4AF37]">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#C8A45D] uppercase transition-colors group-hover:text-[#D4AF37]">
                   <span>View Details</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -110,28 +110,22 @@ export function LibraryView({ onOpenBook, onOpenInquiry }: LibraryViewProps) {
         <div className="mt-16 flex flex-col justify-between gap-6 rounded-xl border border-white/10 bg-[#111622] p-8 sm:flex-row sm:items-center sm:p-10">
           <div className="max-w-2xl">
             <p className="text-[10px] font-semibold tracking-[0.22em] text-[#C8A45D] uppercase sm:text-[11px]">
-              Bulk Orders &amp; Press Editions
+              Bulk Orders &amp; Group Editions
             </p>
             <h3 className="mt-2 font-editorial text-2xl font-medium text-[#F8F9FA]">
-              Churches, Fellowships, Book Clubs &amp; Media Review Copies
+              Churches, Fellowships &amp; Book Clubs
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
-              For pre-marital ministries, organizational bulk reservations, or
-              advance press review copies ahead of the January 7, 2027 launch,
-              connect directly with Bluetide Publishing.
+              For pre-marital ministries, reading groups, and organizational
+              bulk orders, connect directly with Bluetide Publishing.
             </p>
           </div>
           <button
             type="button"
-            onClick={() =>
-              onOpenInquiry(
-                'Book Pre-Order',
-                'Bulk Order / Press Review Copy Inquiry'
-              )
-            }
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#C8A45D]/70 px-6 py-3 text-xs font-semibold tracking-wider text-[#F8F9FA] transition-colors duration-150 hover:bg-[#C8A45D] hover:text-[#0B0E14] whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => onOpenInquiry('Book Order', 'Bulk Book Order Inquiry')}
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#C8A45D]/70 px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#F8F9FA] uppercase transition-colors duration-150 hover:bg-[#C8A45D] hover:text-[#0B0E14] whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Request Copies</span>
+            <span>Order Copies</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
